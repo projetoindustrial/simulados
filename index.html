@@ -35,16 +35,17 @@ header{background:var(--navy);color:#fff}.nav{height:76px;display:flex;align-ite
 main{padding:52px 0 70px}.section-head{margin-bottom:22px}.section-head .eyebrow{color:var(--blue)}.section-head h2{font-size:clamp(1.6rem,3vw,2.15rem);line-height:1.2;margin:7px 0}.section-head p{margin:0;color:var(--muted);max-width:680px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}.card-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8f3fb;color:var(--blue);font-size:1.25rem;margin-bottom:16px}.card h3{margin:0 0 7px;font-size:1.08rem}.card p{margin:0;color:var(--muted);font-size:.92rem}.card a{display:inline-block;margin-top:17px;color:var(--blue);font-weight:750;text-decoration:none}.card a:hover{text-decoration:underline}
 .how{margin-top:58px;background:#e8eef3;border:1px solid #d9e2e9;border-radius:18px;padding:28px}.how h2{margin:0 0 18px;font-size:1.4rem}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{display:flex;gap:12px}.number{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:800;font-size:.85rem}.step b{display:block;margin-bottom:3px}.step span{color:var(--muted);font-size:.88rem}
 .support{margin-top:54px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px}.support h2{font-size:1.25rem;margin:0 0 5px}.support p{margin:0;color:var(--muted);font-size:.9rem}.support .btn{white-space:nowrap;background:#fff;color:var(--navy);border:1px solid var(--line);padding:11px 15px}
-footer{background:#0c2032;color:#b8c9d7;padding:27px 0;font-size:.82rem}footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:#cfe7f8}.homelink{font-size:.8rem;opacity:.7;text-decoration:none;margin-right:14px}.homelink:hover,.homelink:focus-visible{opacity:1;text-decoration:underline}@media(max-width:700px){.homelink{display:none}}
+footer{background:#0c2032;color:#b8c9d7;padding:27px 0;font-size:.82rem}footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:#cfe7f8}.topbar{background:#0a1b2a;font-size:.75rem;line-height:1;padding:7px 0}.topbar a{color:#9fb6c8;text-decoration:none}.topbar a:hover,.topbar a:focus-visible{color:#fff;text-decoration:underline}
 @media(max-width:760px){.hero{padding:58px 0}.cards{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:16px}.support{align-items:flex-start;flex-direction:column}.nav{height:68px}.hero:after{right:-310px}.container{width:min(100% - 28px,1120px)}main{padding:40px 0 54px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
+<div class="topbar"><div class="container"><a href="https://projetoindustrial.github.io/">← Início do Projeto Industrial</a></div></div>
 <header>
  <div class="container nav">
   <a class="brand" href="./" aria-label="Projeto Industrial - Central de Estudos"><span class="brandmark" aria-hidden="true">PI</span><span><strong>PROJETO INDUSTRIAL</strong><small>FORMAÇÃO TÉCNICA</small></span></a>
-  <span><a class="homelink" href="https://projetoindustrial.github.io/">← Início do Projeto Industrial</a><a class="navlink" href="#material">Material de consulta ↓</a></span>
+  <a class="navlink" href="#material">Material de consulta ↓</a>
  </div>
 </header>
 <section class="hero">
