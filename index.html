@@ -1,36 +1,77 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Projeto Industrial | Central de Estudos</title>
-<meta name="description" content="Apostila, simulados e formação técnica em Operação de Sistemas Petroquímicos.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10283f">
+<title>Central de Estudos | Projeto Industrial</title>
+<meta name="description" content="Prepare-se para Operação de Sistemas Petroquímicos com 157 questões, simulados e revisão de conteúdo.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Projeto Industrial">
 <meta property="og:title" content="Central de Estudos | Projeto Industrial">
-<meta property="og:description" content="Apostila e simulados de Operação de Sistemas Petroquímicos. Estude, pratique e acompanhe seu desempenho.">
+<meta property="og:description" content="Estude, pratique e acompanhe sua evolução em Operação de Sistemas Petroquímicos.">
 <meta property="og:url" content="https://projetoindustrial.github.io/simulados/">
 <meta property="og:image" content="https://projetoindustrial.github.io/simulados/social-card.svg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Central de Estudos | Projeto Industrial">
-<meta name="twitter:description" content="Apostila e simulados de Operação de Sistemas Petroquímicos.">
-<meta name="twitter:image" content="https://projetoindustrial.github.io/simulados/social-card.svg">
 <style>
-:root{color-scheme:light;--navy:#10283f;--navy2:#173b59;--blue:#1769aa;--bg:#f2f5f8;--surface:#fff;--ink:#172b3d;--muted:#607487;--line:#d7e0e8;--shadow:0 12px 34px rgba(16,40,63,.08)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}a,button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid #eab84b;outline-offset:3px}.hero{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:clamp(28px,6vw,64px) max(20px,calc((100% - 1120px)/2))}.brand{font-size:.78rem;letter-spacing:.15em;color:#a9d6fa;font-weight:800}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:12px 0}.hero p{max-width:720px;color:#d1e0ec;font-size:1.08rem;margin:0}.wrap{max-width:1120px;margin:28px auto;padding:0 18px}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:12px 18px;font-weight:700;cursor:pointer}.tabs button[aria-selected=true]{background:var(--blue);color:white;border-color:var(--blue)}.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);box-shadow:var(--shadow)}.panel h2{margin-top:0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}.action{display:inline-flex;text-decoration:none;background:var(--blue);color:#fff;border:1px solid var(--blue);padding:10px 15px;border-radius:10px;font-weight:700}.action.alt{background:var(--surface);color:var(--ink);border-color:var(--line)}.viewer{width:100%;height:min(78vh,980px);min-height:560px;border:1px solid var(--line);border-radius:12px;background:#e9edf1}.note{color:var(--muted);font-size:.9rem}.quiz-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--navy);color:white;border-radius:14px;padding:20px;margin-top:18px}.quiz-cta p{margin:4px 0;color:#c7d8e6}.quiz-cta a{color:white;background:#267fc2;text-decoration:none;border-radius:10px;padding:11px 16px;font-weight:700}.hidden{display:none!important}footer{text-align:center;color:var(--muted);padding:30px 16px 42px;font-size:.85rem}footer a{color:var(--blue)}
-@media(max-width:600px){.wrap{padding:0 12px;margin:18px auto}.viewer{min-height:460px;height:70vh}.hero{padding:32px 20px}}
+:root{color-scheme:light;--navy:#10283f;--navy2:#173b59;--blue:#1769aa;--cyan:#58b7e8;--ink:#172b3d;--muted:#607487;--bg:#f2f5f8;--surface:#fff;--line:#d7e0e8;--shadow:0 16px 42px rgba(16,40,63,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}a:focus-visible{outline:3px solid #eab84b;outline-offset:4px}.container{width:min(1120px,calc(100% - 40px));margin:auto}
+header{background:var(--navy);color:#fff}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brandmark{width:42px;height:42px;border:1px solid #6ba5d3;border-radius:11px;display:grid;place-items:center;color:#a9d6fa;font-weight:850;letter-spacing:-.04em}.brand strong{display:block;font-size:.84rem;letter-spacing:.1em}.brand small{display:block;color:#b9cddd;font-size:.7rem;letter-spacing:.08em}.navlink{color:#d8e8f4;text-decoration:none;font-size:.9rem}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#10283f 0%,#173b59 68%,#1c5276 100%);color:#fff;padding:76px 0 78px}.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(169,214,250,.13);border-radius:50%;right:-120px;top:-210px;box-shadow:0 0 0 48px rgba(169,214,250,.035),0 0 0 100px rgba(169,214,250,.025)}.hero-inner{position:relative;z-index:1;max-width:760px}.eyebrow{color:#9ed5f6;text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;font-weight:800}.hero h1{font-size:clamp(2.3rem,6vw,4.25rem);line-height:1.07;letter-spacing:-.045em;margin:16px 0}.hero p{max-width:650px;color:#d2e1ec;font-size:clamp(1rem,2vw,1.15rem);margin:0}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;padding:13px 19px;border-radius:10px;font-weight:750;transition:transform .15s,background .15s}.btn:hover{transform:translateY(-2px)}.btn-primary{background:#2585c6;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.16)}.btn-ghost{border:1px solid #66849c;color:#fff;background:rgba(255,255,255,.04)}.metrics{display:flex;gap:28px;flex-wrap:wrap;margin-top:38px}.metric{border-left:2px solid #58b7e8;padding-left:12px}.metric b{display:block;font-size:1.45rem;line-height:1.2}.metric span{font-size:.78rem;color:#c3d7e6}
+main{padding:52px 0 70px}.section-head{margin-bottom:22px}.section-head .eyebrow{color:var(--blue)}.section-head h2{font-size:clamp(1.6rem,3vw,2.15rem);line-height:1.2;margin:7px 0}.section-head p{margin:0;color:var(--muted);max-width:680px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}.card-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8f3fb;color:var(--blue);font-size:1.25rem;margin-bottom:16px}.card h3{margin:0 0 7px;font-size:1.08rem}.card p{margin:0;color:var(--muted);font-size:.92rem}.card a{display:inline-block;margin-top:17px;color:var(--blue);font-weight:750;text-decoration:none}.card a:hover{text-decoration:underline}
+.how{margin-top:58px;background:#e8eef3;border:1px solid #d9e2e9;border-radius:18px;padding:28px}.how h2{margin:0 0 18px;font-size:1.4rem}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{display:flex;gap:12px}.number{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-weight:800;font-size:.85rem}.step b{display:block;margin-bottom:3px}.step span{color:var(--muted);font-size:.88rem}
+.support{margin-top:54px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px}.support h2{font-size:1.25rem;margin:0 0 5px}.support p{margin:0;color:var(--muted);font-size:.9rem}.support .btn{white-space:nowrap;background:#fff;color:var(--navy);border:1px solid var(--line);padding:11px 15px}
+footer{background:#0c2032;color:#b8c9d7;padding:27px 0;font-size:.82rem}footer .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{color:#cfe7f8}
+@media(max-width:760px){.hero{padding:58px 0}.cards{grid-template-columns:1fr}.steps{grid-template-columns:1fr;gap:16px}.support{align-items:flex-start;flex-direction:column}.nav{height:68px}.hero:after{right:-310px}.container{width:min(100% - 28px,1120px)}main{padding:40px 0 54px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="hero"><div class="brand">PROJETO INDUSTRIAL · FORMAÇÃO TÉCNICA</div><h1>Central de Estudos</h1><p>Operação de Sistemas Petroquímicos — uma experiência completa para estudar, praticar e acompanhar sua evolução.</p></header>
-<main class="wrap">
-<nav class="tabs" aria-label="Seções da Central"><button type="button" id="tab-pdf" aria-controls="pdf" aria-selected="true">📘 Apostila técnica</button><button type="button" id="tab-quiz" aria-controls="quiz" aria-selected="false">✍️ Ambiente de estudos</button></nav>
-<section class="panel" id="pdf"><h2>Apostila de Operação de Sistemas Petroquímicos</h2><p class="note">Consulte a apostila no navegador ou abra o arquivo em uma nova aba para usar os controles completos do leitor de PDF.</p><div class="actions"><a class="action" href="assets/treino_turma_v3.pdf" target="_blank" rel="noopener">Abrir apostila em nova aba ↗</a><a class="action alt" href="assets/treino_turma_v3.pdf" download>Baixar PDF ↓</a></div><iframe class="viewer" src="assets/treino_turma_v3.pdf" title="Pré-visualização da apostila de Operação de Sistemas Petroquímicos"></iframe><p class="note">Se o visualizador incorporado não aparecer no celular, use “Abrir apostila em nova aba”.</p></section>
-<section class="panel hidden" id="quiz"><h2>Ambiente de aprendizagem</h2><p>Escolha assuntos, pratique com correção imediata ou simule uma avaliação. O histórico fica salvo no próprio dispositivo.</p><div class="quiz-cta"><div><strong>Banco com 157 questões</strong><p>Estudo livre · Simulado de prova · Revisão de erros</p></div><a href="simulado.html">Entrar no ambiente →</a></div></section>
+<header>
+ <div class="container nav">
+  <a class="brand" href="./" aria-label="Projeto Industrial - Central de Estudos"><span class="brandmark" aria-hidden="true">PI</span><span><strong>PROJETO INDUSTRIAL</strong><small>FORMAÇÃO TÉCNICA</small></span></a>
+  <a class="navlink" href="#material">Material de consulta ↓</a>
+ </div>
+</header>
+<section class="hero">
+ <div class="container hero-inner">
+  <div class="eyebrow">Operação de Sistemas Petroquímicos</div>
+  <h1>Conhecimento técnico.<br>Prática que prepara.</h1>
+  <p>Uma central de aprendizagem para revisar conceitos, resolver questões e desenvolver confiança para atuar na operação de sistemas petroquímicos.</p>
+  <div class="hero-actions">
+   <a class="btn btn-primary" href="simulado.html">Começar a estudar <span aria-hidden="true">→</span></a>
+   <a class="btn btn-ghost" href="#como-funciona">Conhecer a plataforma</a>
+  </div>
+  <div class="metrics" aria-label="Informações do ambiente de estudos">
+   <div class="metric"><b>157</b><span>questões no banco</span></div>
+   <div class="metric"><b>3</b><span>modos de atividade</span></div>
+   <div class="metric"><b>8</b><span>grupos de conteúdo</span></div>
+  </div>
+ </div>
+</section>
+<main class="container">
+ <section aria-labelledby="praticar-title">
+  <div class="section-head"><div class="eyebrow">Seu ambiente de aprendizagem</div><h2 id="praticar-title">Escolha como praticar</h2><p>Entre diretamente no simulado e selecione o formato de atividade mais adequado ao seu objetivo de estudo.</p></div>
+  <div class="cards">
+   <article class="card"><div class="card-icon" aria-hidden="true">▤</div><h3>Estudo livre</h3><p>Pratique no seu ritmo, com correção e explicação após responder às questões.</p><a href="simulado.html">Acessar ambiente →</a></article>
+   <article class="card"><div class="card-icon" aria-hidden="true">◷</div><h3>Simulado de prova</h3><p>Responda à atividade e confira seu resultado ao finalizar, como em uma avaliação.</p><a href="simulado.html">Preparar simulado →</a></article>
+   <article class="card"><div class="card-icon" aria-hidden="true">↻</div><h3>Revisão de erros</h3><p>Retome questões que errou em tentativas anteriores e reforce os pontos de atenção.</p><a href="simulado.html">Revisar questões →</a></article>
+  </div>
+ </section>
+ <section class="how" id="como-funciona" aria-labelledby="how-title">
+  <h2 id="how-title">Como funciona</h2>
+  <div class="steps">
+   <div class="step"><span class="number">1</span><div><b>Configure sua atividade</b><span>Escolha o assunto, a quantidade de questões e o modo de prática.</span></div></div>
+   <div class="step"><span class="number">2</span><div><b>Responda e acompanhe</b><span>Navegue pelas questões e acompanhe seu andamento durante a atividade.</span></div></div>
+   <div class="step"><span class="number">3</span><div><b>Revise seu desempenho</b><span>Consulte os resultados e retome seus estudos com foco nos pontos de melhoria.</span></div></div>
+  </div>
+  <p style="margin:22px 0 0;color:#52697c;font-size:.86rem">Seu progresso e histórico ficam salvos localmente neste navegador e dispositivo. Não há sincronização automática entre aparelhos.</p>
+ </section>
+ <section class="support" id="material" aria-labelledby="material-title">
+  <div><div class="eyebrow" style="color:#1769aa">Material complementar</div><h2 id="material-title">Apostila técnica de consulta</h2><p>Use o PDF como apoio para aprofundar ou consultar os conteúdos durante sua preparação.</p></div>
+  <a class="btn" href="assets/treino_turma_v3.pdf" target="_blank" rel="noopener">Abrir apostila PDF ↗</a>
+ </section>
 </main>
-<footer>Projeto Industrial · Formação Técnica · <a href="https://projetoindustrial.github.io/">Página principal</a></footer>
-<script>
-const pairs=[['tab-pdf','pdf'],['tab-quiz','quiz']];pairs.forEach(([id,panel])=>document.getElementById(id).addEventListener('click',()=>{pairs.forEach(([other,p])=>{const active=other===id;document.getElementById(other).setAttribute('aria-selected',String(active));document.getElementById(p).classList.toggle('hidden',!active)})}));
-</script>
-</body></html>
+<footer><div class="container"><span>Projeto Industrial · Central de Estudos</span><span>Formação técnica em Operação de Sistemas Petroquímicos</span></div></footer>
+</body>
+</html>
