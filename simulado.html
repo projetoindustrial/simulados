@@ -44,12 +44,28 @@
 .modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .modal-actions button{min-width:100px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+#formulasBtn{cursor:pointer}body.exam-on #formulasBtn{display:none}
+.modal.modal-wide{max-width:680px;max-height:86vh;display:flex;flex-direction:column;padding:20px 20px 16px}
+.fx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:6px}.fx-head h3{margin:0}
+.fx-lead{margin:0 0 10px;color:var(--muted);font-size:.9rem}
+.fx-body{overflow:auto;margin:0 -6px;padding:0 6px;flex:1}
+.fx-body details{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;background:var(--surface)}
+.fx-body summary{cursor:pointer;padding:11px 14px;font-weight:700;list-style-position:inside}
+.fx-body details[open] summary{border-bottom:1px solid var(--line)}
+.fx-in{padding:6px 14px 12px}
+.fx-in p{margin:8px 0 4px;font-size:.9rem;color:var(--muted)}
+.fx{margin:5px 0;padding:8px 11px;border-radius:9px;background:var(--bg);border:1px solid var(--line);line-height:1.5;overflow-x:auto}
+.fx b{color:var(--blue)}.fx small{display:block;color:var(--muted);font-size:.8rem;margin-top:2px}
+.fx-warn{margin:8px 0 0;padding:8px 11px;border-radius:9px;background:var(--gold);color:#5c4a00;font-size:.86rem;line-height:1.45}
+:root[data-theme=dark] .fx-warn{background:#3a3115;color:#f2e2a6}
+@media(max-width:460px){#formulasBtn .fx-label{display:none}#formulasBtn{padding:7px 10px;min-width:40px}.modal.modal-wide{max-height:90vh;padding:16px 14px 12px}}
 </style>
 </head>
 <body>
 <header class="topbar">
  <div class="brand"><div class="brandmark" aria-hidden="true">PI</div><div><strong>PROJETO INDUSTRIAL</strong><span>FORMAÇÃO TÉCNICA · CENTRAL DE ESTUDOS</span></div></div>
- <div class="top-actions"><button id="themeBtn" type="button" aria-label="Alternar tema">◐ <span class="theme-label">Tema</span></button><a href="index.html" style="color:white;text-decoration:none;border:1px solid #426078;border-radius:9px;padding:8px 12px">Central</a></div>
+ <div class="top-actions"><button id="formulasBtn" type="button" aria-haspopup="dialog" aria-label="Abrir cola de fórmulas">∑ <span class="fx-label">Fórmulas</span></button><button id="themeBtn" type="button" aria-label="Alternar tema">◐ <span class="theme-label">Tema</span></button><a href="index.html" style="color:white;text-decoration:none;border:1px solid #426078;border-radius:9px;padding:8px 12px">Central</a></div>
 </header>
 <main class="wrap">
  <section class="intro"><div class="eyebrow">Operação de Sistemas Petroquímicos</div><h1>Ambiente de aprendizagem</h1><p>Pratique, acompanhe seu desempenho e revise os conteúdos no seu ritmo. Seu progresso é salvo neste dispositivo.</p></section>
@@ -127,7 +143,7 @@ function initSetup(){T.forEach((t,i)=>$('category').add(new Option(t,i)));$('cat
 function begin(ids,chosenMode){activity={ids:ids.map(q=>q[0]),index:0,answers:{},flags:[],order:{},mode:chosenMode,started:new Date().toISOString(),category:$('category').value};saveStore();$('setup').classList.add('hidden');$('results').classList.add('hidden');$('history').classList.add('hidden');$('quiz').classList.remove('hidden');renderQuestion();window.scrollTo(0,0)}
 function start(){let pool=getPool();if(mode==='review'){const db=loadStore(),wrong=(db.history||[]).flatMap(h=>h.wrong||[]);const ids=[...new Set(wrong)];pool=Q.filter(q=>ids.includes(q[0]));if(!pool.length){notify('Ainda não há questões erradas no histórico para revisar.');return}}if(!pool.length)return;const n=mode==='review'?pool.length:($('quantity').value==='all'?pool.length:Math.min(+$('quantity').value,pool.length));const ordered=$('orderMode').value==='random'?shuffle(pool):pool;begin(ordered.slice(0,n),mode)}
 function resume(){const a=loadStore().active;if(!a)return;activity=a;mode=a.mode||'study';$('setup').classList.add('hidden');$('quiz').classList.remove('hidden');$('results').classList.add('hidden');renderQuestion()}
-function renderQuestion(){const q=currentQ();if(!q){finish();return}const idx=activity.index,selected=activity.answers[q[0]],order=activity.order[q[0]]||(activity.order[q[0]]=shuffle([0,1,2,3]));$('modeLabel').textContent=({study:'ESTUDO LIVRE',exam:'SIMULADO DE PROVA',review:'REVISÃO DE ERROS'})[activity.mode];$('counter').textContent='Questão '+(idx+1)+' de '+activity.ids.length+' · '+Math.round((idx+1)/activity.ids.length*100)+'%';$('topic').textContent=T[q[1]]+' · Questão '+q[0];$('question').textContent=q[2];$('question').setAttribute('tabindex','-1');$('imageBox').innerHTML='';if(q[7]&&q[8]==='dica'&&activity.mode!=='exam'){const db=document.createElement('button');db.type='button';db.className='btn-dica';db.textContent='Ver dica visual';db.addEventListener('click',()=>{const ex=$('imageBox').querySelector('.dica-img');if(ex){ex.remove();db.textContent='Ver dica visual';return}const im=document.createElement('img');im.className='question-image dica-img';im.src=q[7];im.alt='Dica visual da questão '+q[0];im.addEventListener('click',()=>openImage(q[7],im.alt));$('imageBox').append(im);db.textContent='Ocultar dica visual'});$('imageBox').append(db)}if(q[6]){const img=document.createElement('img');img.className='question-image';img.src=q[6];img.alt='Imagem relacionada à questão '+q[0]+'. '+q[2];img.tabIndex=0;img.onerror=()=>{const note=document.createElement('p');note.className='smallnote';note.textContent='A imagem desta questão não pôde ser carregada.';$('imageBox').append(note);img.remove();};img.addEventListener('click',()=>openImage(q[6],img.alt));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openImage(q[6],img.alt)}});$('imageBox').append(img)}const answers=$('answers');answers.innerHTML='';order.forEach((choice,pos)=>{const b=document.createElement('button');b.type='button';b.className='answer';b.setAttribute('aria-pressed',String(selected===choice));if(selected===choice)b.classList.add('selected');const letter=document.createElement('span');letter.className='letter';letter.textContent=LETTERS[pos];const text=document.createElement('span');text.textContent=q[3][choice];b.append(letter,text);b.addEventListener('click',()=>choose(choice));answers.append(b)});renderFeedback(q);$('flagBtn').setAttribute('aria-pressed',String(activity.flags.includes(q[0])));$('flagBtn').textContent=activity.flags.includes(q[0])?'★ Marcada para revisar':'☆ Marcar para revisar';$('prevBtn').disabled=idx===0;$('nextBtn').textContent=idx===activity.ids.length-1?'Ver resultado →':'Próxima →';$('answeredCount').textContent=Object.keys(activity.answers).length+' de '+activity.ids.length+' respondidas';const pct=Object.keys(activity.answers).length/activity.ids.length*100;$('progressBar').style.width=pct+'%';$('progress').setAttribute('aria-valuenow',String(Math.round(pct)));renderMap();saveStore()}
+function renderQuestion(){syncFormulas();const q=currentQ();if(!q){finish();return}const idx=activity.index,selected=activity.answers[q[0]],order=activity.order[q[0]]||(activity.order[q[0]]=shuffle([0,1,2,3]));$('modeLabel').textContent=({study:'ESTUDO LIVRE',exam:'SIMULADO DE PROVA',review:'REVISÃO DE ERROS'})[activity.mode];$('counter').textContent='Questão '+(idx+1)+' de '+activity.ids.length+' · '+Math.round((idx+1)/activity.ids.length*100)+'%';$('topic').textContent=T[q[1]]+' · Questão '+q[0];$('question').textContent=q[2];$('question').setAttribute('tabindex','-1');$('imageBox').innerHTML='';if(q[7]&&q[8]==='dica'&&activity.mode!=='exam'){const db=document.createElement('button');db.type='button';db.className='btn-dica';db.textContent='Ver dica visual';db.addEventListener('click',()=>{const ex=$('imageBox').querySelector('.dica-img');if(ex){ex.remove();db.textContent='Ver dica visual';return}const im=document.createElement('img');im.className='question-image dica-img';im.src=q[7];im.alt='Dica visual da questão '+q[0];im.addEventListener('click',()=>openImage(q[7],im.alt));$('imageBox').append(im);db.textContent='Ocultar dica visual'});$('imageBox').append(db)}if(q[6]){const img=document.createElement('img');img.className='question-image';img.src=q[6];img.alt='Imagem relacionada à questão '+q[0]+'. '+q[2];img.tabIndex=0;img.onerror=()=>{const note=document.createElement('p');note.className='smallnote';note.textContent='A imagem desta questão não pôde ser carregada.';$('imageBox').append(note);img.remove();};img.addEventListener('click',()=>openImage(q[6],img.alt));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openImage(q[6],img.alt)}});$('imageBox').append(img)}const answers=$('answers');answers.innerHTML='';order.forEach((choice,pos)=>{const b=document.createElement('button');b.type='button';b.className='answer';b.setAttribute('aria-pressed',String(selected===choice));if(selected===choice)b.classList.add('selected');const letter=document.createElement('span');letter.className='letter';letter.textContent=LETTERS[pos];const text=document.createElement('span');text.textContent=q[3][choice];b.append(letter,text);b.addEventListener('click',()=>choose(choice));answers.append(b)});renderFeedback(q);$('flagBtn').setAttribute('aria-pressed',String(activity.flags.includes(q[0])));$('flagBtn').textContent=activity.flags.includes(q[0])?'★ Marcada para revisar':'☆ Marcar para revisar';$('prevBtn').disabled=idx===0;$('nextBtn').textContent=idx===activity.ids.length-1?'Ver resultado →':'Próxima →';$('answeredCount').textContent=Object.keys(activity.answers).length+' de '+activity.ids.length+' respondidas';const pct=Object.keys(activity.answers).length/activity.ids.length*100;$('progressBar').style.width=pct+'%';$('progress').setAttribute('aria-valuenow',String(Math.round(pct)));renderMap();saveStore()}
 function choose(choice){const q=currentQ();activity.answers[q[0]]=choice;saveStore();renderQuestion();if(activity.mode==='study')$('feedback').scrollIntoView({block:'nearest',behavior:'smooth'})}
 function renderFeedback(q){const f=$('feedback');f.innerHTML='';if(activity.mode==='exam'||activity.answers[q[0]]===undefined)return;const correct=activity.answers[q[0]]===q[4];const box=document.createElement('div');box.className='feedback '+(correct?'good':'bad');const title=document.createElement('b');title.textContent=correct?'Resposta correta':'Resposta incorreta';const explanation=document.createElement('div');explanation.textContent=q[5];if(q[7]&&q[8]==='ilustracao'){const im=document.createElement('img');im.className='question-image';im.src=q[7];im.alt='Ilustração da questão '+q[0];im.addEventListener('click',()=>openImage(q[7],im.alt));box.append(im)}box.append(title,explanation);f.append(box)}
 function renderMap(){const map=$('map');map.innerHTML='';activity.ids.forEach((id,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1);b.setAttribute('aria-label','Ir para questão '+(i+1)+(activity.answers[id]!==undefined?', respondida':' não respondida')+(activity.flags.includes(id)?', marcada para revisão':''));if(i===activity.index)b.classList.add('current');if(activity.answers[id]!==undefined)b.classList.add('answered');if(activity.flags.includes(id))b.classList.add('flagged');b.addEventListener('click',()=>go(i));map.append(b)})}
@@ -142,7 +158,21 @@ function finish(){const total=activity.ids.length,correct=activity.ids.filter(id
 function renderHistory(){const db=loadStore(),list=$('historyList');if(!list)return;list.innerHTML='';(db.history||[]).forEach(h=>{const row=document.createElement('div');row.className='history-item';const left=document.createElement('span');left.textContent=new Date(h.date).toLocaleString('pt-BR')+' · '+h.mode;const right=document.createElement('b');right.textContent=h.correct+'/'+h.total+' ('+Math.round(h.correct/h.total*100)+'%)';row.append(left,right);list.append(row)});$('history').classList.toggle('hidden',!(db.history||[]).length)}
 function openImage(src,alt){$('largeImage').src=src;$('largeImage').alt=alt;$('imageModal').classList.remove('hidden');$('closeImage').focus()}
 function closeImage(){$('imageModal').classList.add('hidden')}
-$('startBtn').addEventListener('click',start);$('resumeBtn').addEventListener('click',resume);$('discardBtn').addEventListener('click',()=>{const db=loadStore();db.active=null;localStorage.setItem(STORE,JSON.stringify(db));$('resumeBox').classList.add('hidden');notify('Atividade anterior descartada.')});$('prevBtn').addEventListener('click',()=>move(-1));$('nextBtn').addEventListener('click',()=>move(1));$('finishBtn').addEventListener('click',async()=>{if(await confirmDialog('Finalizar agora? Questões sem resposta serão consideradas em branco.','Finalizar atividade',{okLabel:'Finalizar'}))finish()});$('clearBtn').addEventListener('click',clearAnswer);$('retryBtn').addEventListener('click',retryCurrent);$('restartActivityBtn').addEventListener('click',restartActivity);$('replaceBtn').addEventListener('click',replaceCurrent);$('flagBtn').addEventListener('click',toggleFlag);$('closeImage').addEventListener('click',closeImage);$('imageModal').addEventListener('click',e=>{if(e.target===$('imageModal'))closeImage()});$('clearHistory').addEventListener('click',async()=>{if(await confirmDialog('Apagar todo o histórico salvo neste dispositivo?','Apagar histórico',{danger:true,okLabel:'Apagar'})){const db=loadStore();db.history=[];localStorage.setItem(STORE,JSON.stringify(db));renderHistory()}});$('themeBtn').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('pi-theme',dark?'dark':'light')}catch(e){}});try{const saved=localStorage.getItem('pi-theme');if(saved)document.documentElement.dataset.theme=saved}catch(e){};document.addEventListener('keydown',e=>{if($('imageModal').classList.contains('hidden')&&activity){if(['1','2','3','4'].includes(e.key)){const order=activity.order[currentQ()[0]]||[0,1,2,3];choose(order[+e.key-1])}else if(e.key==='ArrowLeft')move(-1);else if(e.key==='ArrowRight')move(1)}});initSetup();
+$('startBtn').addEventListener('click',start);$('resumeBtn').addEventListener('click',resume);$('discardBtn').addEventListener('click',()=>{const db=loadStore();db.active=null;localStorage.setItem(STORE,JSON.stringify(db));$('resumeBox').classList.add('hidden');notify('Atividade anterior descartada.')});$('prevBtn').addEventListener('click',()=>move(-1));$('nextBtn').addEventListener('click',()=>move(1));$('finishBtn').addEventListener('click',async()=>{if(await confirmDialog('Finalizar agora? Questões sem resposta serão consideradas em branco.','Finalizar atividade',{okLabel:'Finalizar'}))finish()});$('clearBtn').addEventListener('click',clearAnswer);$('retryBtn').addEventListener('click',retryCurrent);$('restartActivityBtn').addEventListener('click',restartActivity);$('replaceBtn').addEventListener('click',replaceCurrent);$('flagBtn').addEventListener('click',toggleFlag);$('closeImage').addEventListener('click',closeImage);$('imageModal').addEventListener('click',e=>{if(e.target===$('imageModal'))closeImage()});$('clearHistory').addEventListener('click',async()=>{if(await confirmDialog('Apagar todo o histórico salvo neste dispositivo?','Apagar histórico',{danger:true,okLabel:'Apagar'})){const db=loadStore();db.history=[];localStorage.setItem(STORE,JSON.stringify(db));renderHistory()}});$('themeBtn').addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';try{localStorage.setItem('pi-theme',dark?'dark':'light')}catch(e){}});try{const saved=localStorage.getItem('pi-theme');if(saved)document.documentElement.dataset.theme=saved}catch(e){};document.addEventListener('keydown',e=>{if($('imageModal').classList.contains('hidden')&&$('formulasModal').classList.contains('hidden')&&activity){if(['1','2','3','4'].includes(e.key)){const order=activity.order[currentQ()[0]]||[0,1,2,3];choose(order[+e.key-1])}else if(e.key==='ArrowLeft')move(-1);else if(e.key==='ArrowRight')move(1)}});initSetup();
+
+/* Cola de fórmulas */
+function syncFormulas(){const b=document.body;const on=!!(typeof activity!=='undefined'&&activity&&activity.mode==='exam'&&!$('quiz').classList.contains('hidden'));b.classList.toggle('exam-on',on);if(on&&!$('formulasModal').classList.contains('hidden'))closeFormulas(true)}
+let formulasOpener=null;
+function openFormulas(){const m=$('formulasModal');formulasOpener=document.activeElement;m.classList.remove('hidden');document.addEventListener('keydown',formulasKey);setTimeout(()=>$('formulasClose').focus(),30)}
+function closeFormulas(skipFocus){const m=$('formulasModal');m.classList.add('hidden');document.removeEventListener('keydown',formulasKey);if(!skipFocus&&formulasOpener&&formulasOpener.focus)formulasOpener.focus();formulasOpener=null}
+function formulasKey(e){if(e.key==='Escape'){e.stopPropagation();closeFormulas()}}
+function initFormulas(){
+  $('formulasBtn').addEventListener('click',openFormulas);
+  $('formulasClose').addEventListener('click',()=>closeFormulas());
+  $('formulasModal').addEventListener('click',e=>{if(e.target===$('formulasModal'))closeFormulas()});
+  new MutationObserver(syncFormulas).observe($('quiz'),{attributes:true,attributeFilter:['class']});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initFormulas);else initFormulas();
 </script>
 
 <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
@@ -152,6 +182,53 @@ $('startBtn').addEventListener('click',start);$('resumeBtn').addEventListener('c
   <div class="modal-actions">
    <button type="button" class="secondary" id="confirmCancel">Cancelar</button>
    <button type="button" class="primary" id="confirmOk">Confirmar</button>
+  </div>
+ </div>
+</div>
+
+
+<div id="formulasModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="formulasTitle">
+ <div class="modal modal-wide">
+  <div class="fx-head"><h3 id="formulasTitle">Cola de fórmulas</h3><button type="button" class="secondary" id="formulasClose" aria-label="Fechar cola de fórmulas">Fechar ✕</button></div>
+  <p class="fx-lead">Consulta rápida para Estudo livre e Revisão. Não aparece no Simulado de prova.</p>
+  <div class="fx-body">
+   <details open><summary>Balanço de massa</summary><div class="fx-in">
+    <div class="fx"><b>Acúmulo = Entrada − Saída + Geração − Consumo</b><small>Vale para cada componente. A massa total se conserva; geração e consumo só valem por espécie.</small></div>
+    <div class="fx"><b>Regime permanente, sem reação: Entrada = Saída</b></div>
+    <div class="fx"><b>Regime permanente, com reação: Entrada + Geração = Saída + Consumo</b></div>
+    <div class="fx"><b>Massa do componente = vazão × fração em massa</b><small>Ex.: 800 kg/h × 0,25 = 200 kg/h de óleo.</small></div>
+    <div class="fx"><b>Variação no tanque = (vazão que entra − vazão que sai) × tempo</b><small>Massa final = massa inicial + acúmulo.</small></div>
+    <p>Roteiro: desenhe o diagrama de blocos, escolha a base de cálculo, faça o balanço total, depois o de um componente, resolva o sistema e confira.</p>
+    <div class="fx-warn">Erro clássico: dividir a vazão do componente pela pureza da corrente (ex.: 200/0,95) ignora o componente que sai na outra corrente. Faça o balanço completo.</div>
+   </div></details>
+   <details><summary>Balanço de energia e calor</summary><div class="fx-in">
+    <div class="fx"><b>Regime permanente: energia que entra = energia que sai</b><small>Acúmulo de energia = 0 (o que não significa energia zero).</small></div>
+    <div class="fx"><b>Acúmulo = (taxa que entra − taxa que sai) × tempo</b><small>1 kW = 1 kJ/s. Converta o tempo para segundos.</small></div>
+    <div class="fx"><b>Calor sensível: Q = m · cp · ΔT</b><small>ΔT = T final − T inicial (não use a temperatura final). Água: cp ≈ 4,18 kJ/(kg·°C). Com m em kg/s, Q sai em kJ/s (kW).</small></div>
+    <div class="fx"><b>Mudança de fase (T constante): Q = m · λ</b><small>λ = calor latente. Não há termo m·cp·ΔT durante a mudança de fase.</small></div>
+    <div class="fx"><b>Trocador sem perdas: Q quente = Q frio</b><small>m·cp·ΔT do quente = m·cp·ΔT do frio.</small></div>
+    <div class="fx"><b>Trocador com perdas: Q frio = Q quente − Q perdido</b></div>
+    <div class="fx-warn">Para achar uma vazão pelo balanço do trocador é preciso conhecer as duas temperaturas de saída; se falta uma, o problema é indeterminado.</div>
+   </div></details>
+   <details><summary>Diagramas de fases</summary><div class="fx-in">
+    <p>Regra da alavanca (binário, região bifásica). C0 = liga, Cl = líquido, Cs = sólido:</p>
+    <div class="fx"><b>Fração de líquido = (Cs − C0) / (Cs − Cl)</b></div>
+    <div class="fx"><b>Fração de sólido = (C0 − Cl) / (Cs − Cl)</b><small>Líquido + sólido = 100%. Massa da fase = fração × massa total. Cada fase é proporcional ao braço do lado oposto.</small></div>
+    <div class="fx"><b>Regra de Gibbs: F = C − P + 2</b><small>Substância pura no ponto triplo: C = 1, P = 3, F = 0.</small></div>
+    <div class="fx">Liquidus: acima dela tudo é líquido. Solidus: abaixo dela tudo é sólido. Entre as duas coexistem líquido e sólido.</div>
+    <div class="fx">Ponto triplo: sólido, líquido e vapor coexistem. Acima do ponto crítico não há distinção entre líquido e vapor (fluido supercrítico).</div>
+    <div class="fx">Água: a curva de fusão tem inclinação negativa, porque o gelo é menos denso que a água líquida.</div>
+   </div></details>
+   <details><summary>Equipamentos e operação</summary><div class="fx-in">
+    <div class="fx"><b>Pratos reais = pratos teóricos / eficiência do prato</b><small>Ex.: 10 pratos teóricos com 50% de eficiência = 20 pratos reais.</small></div>
+    <div class="fx"><b>Leis do ventilador (mesmo ventilador, rotação N):</b> vazão ∝ N · pressão ∝ N² · potência ∝ N³<small>Ex.: de 1.200 para 1.500 rpm, a vazão é multiplicada por 1.500/1.200 = 1,25.</small></div>
+    <div class="fx">Cavitação: a pressão na sucção cai até perto da pressão de vapor. Reduza a perda de carga na sucção e aumente o NPSH disponível.</div>
+    <div class="fx">Percentuais de grupos com tamanhos diferentes: pondere pelas quantidades (média ponderada), não faça média simples.</div>
+   </div></details>
+   <details><summary>Conversões úteis</summary><div class="fx-in">
+    <div class="fx">1 kW = 1 kJ/s · 1 min = 60 s · 1 h = 3.600 s · 1 bar = 100 kPa</div>
+    <div class="fx">% em massa = (massa do componente / massa total) × 100</div>
+   </div></details>
   </div>
  </div>
 </div>
