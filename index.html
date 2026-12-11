@@ -3,51 +3,34 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Projeto Industrial | Central de Estudos</title>
-<meta name="description" content="Apostila e simulado de Operação de Sistemas Petroquímicos.">
+<meta name="description" content="Apostila, simulados e formação técnica em Operação de Sistemas Petroquímicos.">
+<meta name="theme-color" content="#10283f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Projeto Industrial">
+<meta property="og:title" content="Central de Estudos | Projeto Industrial">
+<meta property="og:description" content="Apostila e simulados de Operação de Sistemas Petroquímicos. Estude, pratique e acompanhe seu desempenho.">
+<meta property="og:url" content="https://projetoindustrial.github.io/simulados/">
+<meta property="og:image" content="https://projetoindustrial.github.io/simulados/social-card.svg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Central de Estudos | Projeto Industrial">
+<meta name="twitter:description" content="Apostila e simulados de Operação de Sistemas Petroquímicos.">
+<meta name="twitter:image" content="https://projetoindustrial.github.io/simulados/social-card.svg">
 <style>
-:root{color-scheme:light dark;--bg:#f3f5f8;--panel:#fff;--ink:#172333;--muted:#637184;--accent:#145da0;--line:#dce2e9}
-@media(prefers-color-scheme:dark){:root{--bg:#101720;--panel:#1a2633;--ink:#edf3fa;--muted:#a9b7c7;--accent:#78baff;--line:#354353}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-header{background:var(--panel);border-bottom:1px solid var(--line);padding:28px max(20px,calc((100% - 1080px)/2))}
-header small{color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-h1{margin:.35rem 0;font-size:clamp(1.5rem,4vw,2.25rem)}header p{margin:0;color:var(--muted)}
-main{max-width:1080px;margin:24px auto;padding:0 18px}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-button,a.action{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:11px 16px;border-radius:10px;font:inherit;text-decoration:none;cursor:pointer}
-button[aria-selected=true]{background:var(--accent);color:white;border-color:var(--accent)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.viewer{width:100%;height:min(76vh,900px);border:0;border-radius:10px;background:white}
-.hidden{display:none}.links{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
-.note{color:var(--muted);font-size:.92rem}
-.home{display:inline-block;margin-top:14px;font-weight:600;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:10px;padding:8px 14px}
-.home:hover,.home:focus-visible{background:var(--accent);color:var(--panel)}
-footer{max-width:1080px;margin:0 auto 32px;padding:0 18px;text-align:center}
-footer a{color:var(--accent);font-weight:600}
+:root{color-scheme:light;--navy:#10283f;--navy2:#173b59;--blue:#1769aa;--bg:#f2f5f8;--surface:#fff;--ink:#172b3d;--muted:#607487;--line:#d7e0e8;--shadow:0 12px 34px rgba(16,40,63,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}a,button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid #eab84b;outline-offset:3px}.hero{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:clamp(28px,6vw,64px) max(20px,calc((100% - 1120px)/2))}.brand{font-size:.78rem;letter-spacing:.15em;color:#a9d6fa;font-weight:800}.hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:12px 0}.hero p{max-width:720px;color:#d1e0ec;font-size:1.08rem;margin:0}.wrap{max-width:1120px;margin:28px auto;padding:0 18px}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:11px;padding:12px 18px;font-weight:700;cursor:pointer}.tabs button[aria-selected=true]{background:var(--blue);color:white;border-color:var(--blue)}.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px);box-shadow:var(--shadow)}.panel h2{margin-top:0}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px}.action{display:inline-flex;text-decoration:none;background:var(--blue);color:#fff;border:1px solid var(--blue);padding:10px 15px;border-radius:10px;font-weight:700}.action.alt{background:var(--surface);color:var(--ink);border-color:var(--line)}.viewer{width:100%;height:min(78vh,980px);min-height:560px;border:1px solid var(--line);border-radius:12px;background:#e9edf1}.note{color:var(--muted);font-size:.9rem}.quiz-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--navy);color:white;border-radius:14px;padding:20px;margin-top:18px}.quiz-cta p{margin:4px 0;color:#c7d8e6}.quiz-cta a{color:white;background:#267fc2;text-decoration:none;border-radius:10px;padding:11px 16px;font-weight:700}.hidden{display:none!important}footer{text-align:center;color:var(--muted);padding:30px 16px 42px;font-size:.85rem}footer a{color:var(--blue)}
+@media(max-width:600px){.wrap{padding:0 12px;margin:18px auto}.viewer{min-height:460px;height:70vh}.hero{padding:32px 20px}}
 </style>
 </head>
 <body>
-<header><small>Projeto Industrial · Formação</small><h1>Central de Estudos</h1>
-<p>Operação de Sistemas Petroquímicos — apostila e simulado em um só lugar.</p>
-<a class="home" href="https://projetoindustrial.github.io/">← Voltar à página inicial do Projeto Industrial</a></header>
-<main>
-<nav aria-label="Conteúdo">
-<button type="button" id="tab-pdf" aria-controls="view-pdf" aria-selected="true">📘 Apostila PDF</button>
-<button type="button" id="tab-quiz" aria-controls="view-quiz" aria-selected="false">✍️ Simulado</button>
-</nav>
-<section class="panel" id="view-pdf">
-<div class="links"><a class="action" href="assets/treino_turma_v3.pdf" target="_blank" rel="noopener">Abrir PDF em nova aba</a><a class="action" href="assets/treino_turma_v3.pdf" download>Baixar apostila</a></div>
-<iframe class="viewer" src="assets/treino_turma_v3.pdf" title="Apostila em PDF"></iframe>
-<p class="note">Se o navegador não exibir o PDF incorporado, use “Abrir PDF em nova aba”.</p>
-</section>
-<section class="panel hidden" id="view-quiz">
-<iframe class="viewer" src="simulado.html" title="Simulado interativo"></iframe>
-</section>
+<header class="hero"><div class="brand">PROJETO INDUSTRIAL · FORMAÇÃO TÉCNICA</div><h1>Central de Estudos</h1><p>Operação de Sistemas Petroquímicos — uma experiência completa para estudar, praticar e acompanhar sua evolução.</p></header>
+<main class="wrap">
+<nav class="tabs" aria-label="Seções da Central"><button type="button" id="tab-pdf" aria-controls="pdf" aria-selected="true">📘 Apostila técnica</button><button type="button" id="tab-quiz" aria-controls="quiz" aria-selected="false">✍️ Ambiente de estudos</button></nav>
+<section class="panel" id="pdf"><h2>Apostila de Operação de Sistemas Petroquímicos</h2><p class="note">Consulte a apostila no navegador ou abra o arquivo em uma nova aba para usar os controles completos do leitor de PDF.</p><div class="actions"><a class="action" href="assets/treino_turma_v3.pdf" target="_blank" rel="noopener">Abrir apostila em nova aba ↗</a><a class="action alt" href="assets/treino_turma_v3.pdf" download>Baixar PDF ↓</a></div><iframe class="viewer" src="assets/treino_turma_v3.pdf" title="Pré-visualização da apostila de Operação de Sistemas Petroquímicos"></iframe><p class="note">Se o visualizador incorporado não aparecer no celular, use “Abrir apostila em nova aba”.</p></section>
+<section class="panel hidden" id="quiz"><h2>Ambiente de aprendizagem</h2><p>Escolha assuntos, pratique com correção imediata ou simule uma avaliação. O histórico fica salvo no próprio dispositivo.</p><div class="quiz-cta"><div><strong>Banco com 157 questões</strong><p>Estudo livre · Simulado de prova · Revisão de erros</p></div><a href="simulado.html">Entrar no ambiente →</a></div></section>
 </main>
-<footer><p class="note">Gostou do simulado? <a href="https://projetoindustrial.github.io/">Conheça os demais projetos do Projeto Industrial</a>.</p></footer>
+<footer>Projeto Industrial · Formação Técnica · <a href="https://projetoindustrial.github.io/">Página principal</a></footer>
 <script>
-const tabs=[['tab-pdf','view-pdf'],['tab-quiz','view-quiz']];
-tabs.forEach(([tid,vid])=>document.getElementById(tid).addEventListener('click',()=>{
- tabs.forEach(([t,v])=>{const active=t===tid;document.getElementById(t).setAttribute('aria-selected',String(active));document.getElementById(v).classList.toggle('hidden',!active);});
-}));
+const pairs=[['tab-pdf','pdf'],['tab-quiz','quiz']];pairs.forEach(([id,panel])=>document.getElementById(id).addEventListener('click',()=>{pairs.forEach(([other,p])=>{const active=other===id;document.getElementById(other).setAttribute('aria-selected',String(active));document.getElementById(p).classList.toggle('hidden',!active)})}));
 </script>
 </body></html>
