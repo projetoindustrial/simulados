@@ -82,6 +82,7 @@
   </div></div>
   <div class="setup-foot"><span class="smallnote" id="available"></span><button class="primary" id="startBtn">Iniciar atividade →</button></div>
   <div id="resumeBox" class="feedback hidden" style="margin-top:18px"><b>Você tem uma atividade em andamento</b><span id="resumeText"></span><div class="toolbar"><button class="primary" id="resumeBtn">Continuar atividade</button><button class="secondary" id="discardBtn">Descartar e começar outra</button></div></div>
+   <div class="feedback" style="margin-top:18px"><b>Seu histórico</b><span class="smallnote">Fica só neste aparelho. Exporte para guardar ou levar para outro celular ou computador.</span><div class="toolbar"><button class="secondary" id="exportHistory">Exportar histórico (.json)</button><button class="secondary" id="importHistory">Importar histórico</button><input type="file" id="importFile" accept="application/json,.json" class="hidden"></div></div>
  </section>
  <section id="quiz" class="hidden">
   <div class="quiz-head"><div><div class="kicker" id="modeLabel">ESTUDO LIVRE</div><div class="counter" id="counter">Questão 1 de 10</div></div><button class="secondary" id="finishBtn">Finalizar atividade</button></div>
@@ -173,6 +174,37 @@ function initFormulas(){
   new MutationObserver(syncFormulas).observe($('quiz'),{attributes:true,attributeFilter:['class']});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initFormulas);else initFormulas();
+
+(function(){
+  var ex=$('exportHistory'),im=$('importHistory'),fl=$('importFile');
+  if(!ex||!im||!fl)return;
+  ex.onclick=function(){
+    var h=(loadStore().history||[]);
+    if(!h.length){notify('Ainda não há histórico para exportar.');return}
+    var blob=new Blob([JSON.stringify({app:'pi-simulados',versao:1,exportadoEm:new Date().toISOString(),history:h},null,1)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='historico-simulados-'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+    notify('Histórico exportado ('+h.length+' registros).');
+  };
+  im.onclick=function(){fl.value='';fl.click()};
+  fl.onchange=function(){
+    var f=fl.files&&fl.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var d=JSON.parse(r.result);
+        if(!d||d.app!=='pi-simulados'||!Array.isArray(d.history))throw new Error('formato');
+        var db=loadStore(),cur=db.history||[],seen={};
+        cur.forEach(function(x){seen[JSON.stringify(x)]=1});
+        var add=d.history.filter(function(x){return x&&typeof x==='object'&&!seen[JSON.stringify(x)]});
+        db.history=cur.concat(add);
+        localStorage.setItem(STORE,JSON.stringify(db));
+        notify(add.length?add.length+' registros importados.':'Nenhum registro novo: seu histórico já continha tudo.');
+      }catch(e){notify('Arquivo inválido. Use um .json exportado por este simulado.')}
+    };
+    r.readAsText(f);
+  };
+})();
 </script>
 
 <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
