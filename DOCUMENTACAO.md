@@ -16,20 +16,19 @@ A Central de Estudos é um ambiente de aprendizagem para apoiar a preparação t
 |---|---|
 | `index.html` | Página de entrada, navegação entre o PDF e o ambiente de estudos e metadados de compartilhamento |
 | `simulado.html` | Interface, banco de questões e lógica do simulado atualmente reunidos em um único arquivo |
-| `ilustracoes/`, `ilustracoes-v2/` | Ilustrações e dicas visuais das questões (inclui `ilustracoes/originais/`) |
+| `ilustracoes/`, `ilustracoes-v2/` | Ilustrações e dicas visuais das questões |
 | `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `manifest.json` | Ícones e manifesto do site instalável |
 | `og-image-v2.jpg`, `og-image.png` | Imagem de prévia ao compartilhar o link (a versão JPEG é a referenciada) |
 | `robots.txt`, `sitemap.xml` | Orientação para buscadores |
 | `social-card.svg` | Arte usada nos metadados de pré-visualização de compartilhamento |
 | `assets/treino_turma_v3.pdf` | Apostila técnica em PDF |
-| `assets/figuras/` | Pasta de figuras disponibilizadas junto ao material |
 | `fontes/` | Materiais-fonte e referências do conteúdo, quando presentes |
 
 **Nota de implementação:** no estado atual, o banco de questões, os estilos e a lógica JavaScript estão concentrados em `simulado.html`. A separação em arquivos independentes é uma melhoria arquitetural recomendada, não uma característica já concluída.
 
 ## 3. Conteúdo didático
 
-O arquivo publicado do simulado contém **227 identificadores de questões únicos**: 157 originais e 70 novas. As 70 novas têm imagem de apoio: 65 dicas visuais (`ilustracoes-v2/`), mostradas sob demanda no Estudo livre e na Revisão, e 5 ilustrações (`ilustracoes/`) que só aparecem depois da resposta. As 11 imagens das questões originais ficam em `ilustracoes/originais/`. As imagens são arquivos separados, não mais incorporadas ao HTML. Cada questão é estruturada no código com identificador, categoria, enunciado, alternativas, resposta correta, comentário explicativo e, quando aplicável, imagem.
+O arquivo publicado do simulado contém **227 identificadores de questões únicos**: 157 originais e 70 novas. As 70 novas têm imagem de apoio: 65 dicas visuais (`ilustracoes-v2/`), mostradas sob demanda no Estudo livre e na Revisão, e 5 ilustrações (`ilustracoes/`) que só aparecem depois da resposta. As questões originais não têm imagem: as figuras que acompanhavam 26 delas foram removidas por não terem origem comprovada, e os enunciados foram ajustados para não depender delas. As imagens são arquivos separados, não mais incorporadas ao HTML. Cada questão é estruturada no código com identificador, categoria, enunciado, alternativas, resposta correta, comentário explicativo e, quando aplicável, imagem.
 
 As categorias cadastradas no código são:
 
