@@ -15,7 +15,6 @@ Consulte [DOCUMENTACAO.md](DOCUMENTACAO.md) para conhecer a arquitetura atual, c
 - `simulado.html`: aplicação do simulado e banco de questões.
 - `social-card.svg`: arte de compartilhamento.
 - `assets/treino_turma_v3.pdf`: apostila técnica.
-- `assets/figuras/`: figuras do material.
 
 **Importante:** a documentação descreve o estado do código verificado e distingue os recursos implementados das melhorias recomendadas. A presença de uma funcionalidade no código não substitui testes funcionais em navegadores e dispositivos reais.
 
