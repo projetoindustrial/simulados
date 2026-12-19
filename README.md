@@ -23,4 +23,5 @@ Consulte [DOCUMENTACAO.md](DOCUMENTACAO.md) para conhecer a arquitetura atual, c
 - **Código** (páginas, scripts e estilos): licença MIT, ver [LICENSE](LICENSE).
 - **Organização, seleção e textos próprios** do projeto: Creative Commons Atribuição-CompartilhaIgual 4.0 Internacional (CC BY-SA 4.0), ver [LICENSE-CONTEUDO](LICENSE-CONTEUDO). Como citar: projetoindustrial, simulados, 2026, https://github.com/projetoindustrial/simulados
 - **Conteúdo de terceiros** (dados, marcas, imagens, fontes tipográficas): pertence aos respectivos titulares e segue as licenças de origem; confirme-a na fonte antes de reutilizar.
+- **Lista de material de terceiros**: ver [THIRD_PARTY.md](THIRD_PARTY.md).
 - **Materiais-fonte e figuras**: apostilas, figuras e demais materiais de terceiros usados como referência do conteúdo, quando houver, mantêm a licença de origem e não são relicenciados por este projeto.
