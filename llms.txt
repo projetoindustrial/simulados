@@ -1,0 +1,7 @@
+# Central de Estudos · Projeto Industrial
+
+> Preparação para Operação de Sistemas Petroquímicos: questões, simulados e revisão técnica. Material de estudo.
+
+- [Página inicial](https://projetoindustrial.github.io/simulados/)
+- [Simulado interativo](https://projetoindustrial.github.io/simulados/simulado.html)
+- [Projeto Industrial](https://projetoindustrial.github.io/)
